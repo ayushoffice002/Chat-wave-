@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatWave</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== AUTH SCREEN ===================== -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-circle">CW</div>
+        <h1>ChatWave</h1>
+        <p class="tagline">Simple. Secure. Real-time messaging.</p>
+      </div>
+
+      <!-- Login form -->
+      <form id="login-form" class="auth-form">
+        <h2>Log in</h2>
+        <input type="text" id="login-username" placeholder="Username" autocomplete="username" required />
+        <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit">Log in</button>
+        <p class="switch-text">No account? <a href="#" id="show-register">Sign up</a></p>
+        <p class="error-text" id="login-error"></p>
+      </form>
+
+      <!-- Register form -->
+      <form id="register-form" class="auth-form hidden">
+        <h2>Create account</h2>
+        <input type="text" id="register-username" placeholder="Username" autocomplete="username" required />
+        <input type="text" id="register-phone" placeholder="Phone number (optional)" autocomplete="tel" />
+        <input type="password" id="register-password" placeholder="Password (min 4 chars)" autocomplete="new-password" required />
+        <button type="submit">Sign up</button>
+        <p class="switch-text">Already have an account? <a href="#" id="show-login">Log in</a></p>
+        <p class="error-text" id="register-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== CHAT APP ===================== -->
+  <div id="app-screen" class="app-screen hidden">
+
+    <!-- Sidebar: contact / conversation list -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="me">
+          <div class="avatar" id="my-avatar">?</div>
+          <span id="my-username"></span>
+        </div>
+        <button id="logout-btn" title="Log out">⏻</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="contact-search" placeholder="Search users to chat with..." />
+      </div>
+
+      <div class="list-label">Chats</div>
+      <div id="conversation-list" class="conversation-list"></div>
+
+      <div class="list-label">All users</div>
+      <div id="contact-list" class="contact-list"></div>
+    </div>
+
+    <!-- Chat window -->
+    <div class="chat-window">
+      <div id="chat-empty" class="chat-empty">
+        <div class="empty-inner">
+          <div class="logo-circle big">CW</div>
+          <h2>ChatWave</h2>
+          <p>Select a conversation or pick a user to start chatting.</p>
+        </div>
+      </div>
+
+      <div id="chat-active" class="chat-active hidden">
+        <div class="chat-header">
+          <div class="avatar" id="chat-avatar">?</div>
+          <div class="chat-header-info">
+            <div class="chat-name" id="chat-name"></div>
+            <div class="chat-status" id="chat-status">offline</div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="typing-indicator hidden" id="typing-indicator">typing...</div>
+
+        <form id="message-form" class="message-form">
+          <input type="text" id="message-input" placeholder="Type a message" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>
